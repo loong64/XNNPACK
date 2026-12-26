@@ -51,6 +51,14 @@ XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vrdivc_ukernel__wasm_u4, 4, false, float, str
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vrdivc_ukernel__wasm_u8, 8, false, float, struct xnn_f32_default_params, ((xnn_init_f32_default_params_fn) NULL))
 #endif  // XNN_ARCH_WASM || XNN_ARCH_WASMSIMD || XNN_ARCH_WASMRELAXEDSIMD
 
+#if XNN_ARCH_LOONGARCH && XNN_ENABLE_LOONGARCH_SX
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_sx, xnn_f32_vrdivc_ukernel__lsx_u4, 4, false, float, struct xnn_f32_default_params, ((xnn_init_f32_default_params_fn) NULL))
+#endif
+
+#if XNN_ARCH_LOONGARCH && XNN_ENABLE_LOONGARCH_ASX
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_asx, xnn_f32_vrdivc_ukernel__lasx_u8, 8, false, float, struct xnn_f32_default_params, ((xnn_init_f32_default_params_fn) NULL))
+#endif
+
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vrdivc_ukernel__scalar_u1, 1, false, float, struct xnn_f32_default_params, ((xnn_init_f32_default_params_fn) NULL))
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vrdivc_ukernel__scalar_u2, 2, false, float, struct xnn_f32_default_params, ((xnn_init_f32_default_params_fn) NULL))
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vrdivc_ukernel__scalar_u4, 4, false, float, struct xnn_f32_default_params, ((xnn_init_f32_default_params_fn) NULL))

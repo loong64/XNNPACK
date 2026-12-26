@@ -17,6 +17,8 @@ extern "C" {
 
 // These flags should be sorted by preference (a < b ==> a slower than b).
 enum xnn_arch_flags {
+  // Generic scalar targets have no architecture-specific feature bits.
+  xnn_arch_none = 0,
 #if XNN_ARCH_ARM || XNN_ARCH_ARM64
   xnn_arch_arm_v6 = 1 << 0,
   xnn_arch_arm_vfpv2 = 1 << 1,
@@ -54,6 +56,10 @@ enum xnn_arch_flags {
   xnn_arch_x86_avx256vnnigfni = 1 << 15,
   xnn_arch_x86_avx512amx = 1 << 16,
   xnn_arch_x86_avx512fp16 = 1 << 17,
+#endif
+#if XNN_ARCH_LOONGARCH
+  xnn_arch_loongarch_sx = 1 << 0,
+  xnn_arch_loongarch_asx = 1 << 1,
 #endif
 #if XNN_ARCH_RISCV
   xnn_arch_riscv_vector = 1 << 0,
@@ -122,6 +128,10 @@ struct xnn_hardware_config {
   bool use_x86_avx256skx;
   bool use_x86_avx256vnni;
   bool use_x86_avx256vnnigfni;
+#endif
+#if XNN_ARCH_LOONGARCH
+  bool use_loongarch_sx;
+  bool use_loongarch_asx;
 #endif
 #if XNN_ARCH_RISCV
   bool use_riscv_vector;

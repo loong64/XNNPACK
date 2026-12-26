@@ -56,6 +56,18 @@ XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vsqr_ukernel__wasmsimd_u8, 8, false, float, s
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vsqr_ukernel__wasmsimd_u12, 12, false, float, struct xnn_f32_default_params, NULL)
 #endif  // XNN_ARCH_WASMSIMD || XNN_ARCH_WASMRELAXEDSIMD
 
+#if XNN_ARCH_LOONGARCH && XNN_ENABLE_LOONGARCH_SX
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_sx, xnn_f32_vsqr_ukernel__lsx_u4, 4, false, float, struct xnn_f32_default_params, NULL)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_sx, xnn_f32_vsqr_ukernel__lsx_u8, 8, false, float, struct xnn_f32_default_params, NULL)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_sx, xnn_f32_vsqr_ukernel__lsx_u12, 12, false, float, struct xnn_f32_default_params, NULL)
+#endif
+
+#if XNN_ARCH_LOONGARCH && XNN_ENABLE_LOONGARCH_ASX
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_asx, xnn_f32_vsqr_ukernel__lasx_u8, 8, false, float, struct xnn_f32_default_params, NULL)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_asx, xnn_f32_vsqr_ukernel__lasx_u16, 16, false, float, struct xnn_f32_default_params, NULL)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_asx, xnn_f32_vsqr_ukernel__lasx_u24, 24, false, float, struct xnn_f32_default_params, NULL)
+#endif
+
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vsqr_ukernel__scalar_u1, 1, false, float, struct xnn_f32_default_params, NULL)
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vsqr_ukernel__scalar_u2, 2, false, float, struct xnn_f32_default_params, NULL)
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vsqr_ukernel__scalar_u4, 4, false, float, struct xnn_f32_default_params, NULL)

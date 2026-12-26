@@ -1,0 +1,67 @@
+// Copyright 2019 Google LLC
+//
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree.
+
+$assert ISA in ["lsx", "lasx"]
+$assert OP in ["ADD", "SUB", "MUL", "DIV", "RSUB", "RDIV", "SQRDIFF"]
+$assert CONST in [0, 1]
+$assert CONST or OP not in ["RSUB", "RDIV"]
+$LANES = 4 if ISA == "lsx" else 8
+$T = "__m128" if ISA == "lsx" else "__m256"
+$PREFIX = "__lsx_v" if ISA == "lsx" else "__lasx_xv"
+$INTRIN = {"ADD":"fadd_s","SUB":"fsub_s","MUL":"fmul_s","DIV":"fdiv_s","RSUB":"fsub_s","RDIV":"fdiv_s","SQRDIFF":"fsub_s"}[OP]
+$SCALAR = {"ADD":"a + b","SUB":"a - b","MUL":"a * b","DIV":"a / b","RSUB":"b - a","RDIV":"b / a","SQRDIFF":"a - b"}[OP]
+$CN = "c" if CONST else ""
+#include <assert.h>
+#include <stdint.h>
+#include <string.h>
+#include <${ISA}intrin.h>
+#include "xnnpack/common.h"
+#include "xnnpack/vbinary.h"
+
+void xnn_f32_v${OP.lower()}${CN}_ukernel__${ISA}_u${LANES}(
+    size_t batch,
+    const float* input_a,
+    const float* input_b,
+    float* output,
+    const struct xnn_f32_default_params params[restrict XNN_MIN_ELEMENTS(1)])
+{
+  assert(batch != 0);
+  assert(batch % sizeof(float) == 0);
+  assert(input_a != NULL);
+  assert(input_b != NULL);
+  assert(output != NULL);
+
+  $if CONST:
+    int32_t bits;
+    memcpy(&bits, input_b, sizeof(bits));
+    const ${T} vb = (${T}) ${PREFIX}replgr2vr_w(bits);
+  for (; batch >= ${LANES} * sizeof(float); batch -= ${LANES} * sizeof(float)) {
+    const ${T} va = (${T}) ${PREFIX}ld(input_a, 0);
+    input_a += ${LANES};
+    $if not CONST:
+      const ${T} vb = (${T}) ${PREFIX}ld(input_b, 0);
+      input_b += ${LANES};
+    $if OP in ["RSUB", "RDIV"]:
+      ${T} vacc = ${PREFIX}${INTRIN}(vb, va);
+    $else:
+      ${T} vacc = ${PREFIX}${INTRIN}(va, vb);
+    $if OP == "SQRDIFF":
+      vacc = ${PREFIX}fmul_s(vacc, vacc);
+    ${PREFIX}st((${"__m128i" if ISA == "lsx" else "__m256i"}) vacc, output, 0);
+    output += ${LANES};
+  }
+  while (batch != 0) {
+    const float a = *input_a++;
+    $if CONST:
+      const float b = *input_b;
+    $else:
+      const float b = *input_b++;
+    float y = ${SCALAR};
+    $if OP == "SQRDIFF":
+      y *= y;
+    *output++ = y;
+    batch -= sizeof(float);
+  }
+}

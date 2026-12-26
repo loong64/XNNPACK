@@ -45,6 +45,14 @@ tools/xngen src/f32-vunary/simd.c.in -D OP=ABS -D ARCH=neon -D BATCH_TILES="4,8,
 tools/xngen src/f32-vunary/simd.c.in -D OP=NEG -D ARCH=neon -D BATCH_TILES="4,8,12" -o src/f32-vunary/gen/f32-vneg-neon.c
 tools/xngen src/f32-vunary/simd.c.in -D OP=SQR -D ARCH=neon -D BATCH_TILES="4,8,12" -o src/f32-vunary/gen/f32-vsqr-neon.c
 
+################################# LoongArch SIMD ###############################
+tools/xngen src/f32-vunary/simd.c.in -D OP=ABS -D ARCH=lsx -D BATCH_TILES="4,8,12" -o src/f32-vunary/gen/f32-vabs-lsx.c
+tools/xngen src/f32-vunary/simd.c.in -D OP=NEG -D ARCH=lsx -D BATCH_TILES="4,8,12" -o src/f32-vunary/gen/f32-vneg-lsx.c
+tools/xngen src/f32-vunary/simd.c.in -D OP=SQR -D ARCH=lsx -D BATCH_TILES="4,8,12" -o src/f32-vunary/gen/f32-vsqr-lsx.c
+tools/xngen src/f32-vunary/simd.c.in -D OP=ABS -D ARCH=lasx -D BATCH_TILES="8,16,24" -o src/f32-vunary/gen/f32-vabs-lasx.c
+tools/xngen src/f32-vunary/simd.c.in -D OP=NEG -D ARCH=lasx -D BATCH_TILES="8,16,24" -o src/f32-vunary/gen/f32-vneg-lasx.c
+tools/xngen src/f32-vunary/simd.c.in -D OP=SQR -D ARCH=lasx -D BATCH_TILES="8,16,24" -o src/f32-vunary/gen/f32-vsqr-lasx.c
+
 ################################## WAsm SIMD ##################################
 tools/xngen src/f32-vunary/simd.c.in -D OP=ABS -D ARCH=wasmsimd -D BATCH_TILES="4,8,12" -o src/f32-vunary/gen/f32-vabs-wasmsimd.c
 tools/xngen src/f32-vunary/simd.c.in -D OP=NEG -D ARCH=wasmsimd -D BATCH_TILES="4,8,12" -o src/f32-vunary/gen/f32-vneg-wasmsimd.c

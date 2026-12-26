@@ -45,6 +45,12 @@
   #define XNN_ARCH_PPC64 0
 #endif
 
+#if defined(__loongarch64) || (defined(__loongarch__) && __loongarch_grlen == 64)
+  #define XNN_ARCH_LOONGARCH 1
+#else
+  #define XNN_ARCH_LOONGARCH 0
+#endif
+
 #if defined(__riscv) || defined(__riscv__)
   #define XNN_ARCH_RISCV 1
 #else

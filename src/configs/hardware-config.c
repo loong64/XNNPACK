@@ -25,6 +25,11 @@
   #include <cpuinfo.h>
 #endif  // XNN_ENABLE_CPUINFO
 
+#if XNN_ARCH_LOONGARCH
+  #include <sys/auxv.h>
+  #include <asm/hwcap.h>
+#endif
+
 #if XNN_ARCH_RISCV
   #include <sys/auxv.h>
 
@@ -305,7 +310,17 @@ static void init_hardware_config(void) {
     }
   #endif  // XNN_ARCH_WASMRELAXEDSIMD
 
+  #if XNN_ARCH_LOONGARCH
+    const unsigned long hwcap_loongarch = getauxval(AT_HWCAP);
+    hardware_config.use_loongarch_sx = (hwcap_loongarch & HWCAP_LOONGARCH_LSX) != 0;
+    hardware_config.use_loongarch_asx = (hwcap_loongarch & HWCAP_LOONGARCH_LASX) != 0;
+  #endif
+
   hardware_config.arch_flags = 0;
+  #if XNN_ARCH_LOONGARCH
+    if (hardware_config.use_loongarch_sx) hardware_config.arch_flags |= xnn_arch_loongarch_sx;
+    if (hardware_config.use_loongarch_asx) hardware_config.arch_flags |= xnn_arch_loongarch_asx;
+  #endif
   #if XNN_ARCH_ARM
     if (hardware_config.use_arm_v6) hardware_config.arch_flags |= xnn_arch_arm_v6;
     if (hardware_config.use_arm_vfpv2) hardware_config.arch_flags |= xnn_arch_arm_vfpv2;

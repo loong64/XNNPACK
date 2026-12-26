@@ -483,4 +483,30 @@ tools/xngen src/f32-vbinary/vopc-rvv.c.in -D OP=SQRDIFF  -D LMUL=8 -D -o src/f32
 tools/xngen src/f32-vbinary/vopc-rvv.c.in -D OP=SUB      -D LMUL=4 -D -o src/f32-vbinary/gen/f32-vsubc-rvv-u4v.c &
 tools/xngen src/f32-vbinary/vopc-rvv.c.in -D OP=SUB      -D LMUL=8 -D -o src/f32-vbinary/gen/f32-vsubc-rvv-u8v.c &
 
+
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=ADD -D ISA=lsx -D CONST=0 -o src/f32-vbinary/gen/f32-vadd-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SUB -D ISA=lsx -D CONST=0 -o src/f32-vbinary/gen/f32-vsub-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=MUL -D ISA=lsx -D CONST=0 -o src/f32-vbinary/gen/f32-vmul-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=DIV -D ISA=lsx -D CONST=0 -o src/f32-vbinary/gen/f32-vdiv-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SQRDIFF -D ISA=lsx -D CONST=0 -o src/f32-vbinary/gen/f32-vsqrdiff-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=ADD -D ISA=lsx -D CONST=1 -o src/f32-vbinary/gen/f32-vaddc-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SUB -D ISA=lsx -D CONST=1 -o src/f32-vbinary/gen/f32-vsubc-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=MUL -D ISA=lsx -D CONST=1 -o src/f32-vbinary/gen/f32-vmulc-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=DIV -D ISA=lsx -D CONST=1 -o src/f32-vbinary/gen/f32-vdivc-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SQRDIFF -D ISA=lsx -D CONST=1 -o src/f32-vbinary/gen/f32-vsqrdiffc-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=RSUB -D ISA=lsx -D CONST=1 -o src/f32-vbinary/gen/f32-vrsubc-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=RDIV -D ISA=lsx -D CONST=1 -o src/f32-vbinary/gen/f32-vrdivc-lsx-u4.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=ADD -D ISA=lasx -D CONST=0 -o src/f32-vbinary/gen/f32-vadd-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SUB -D ISA=lasx -D CONST=0 -o src/f32-vbinary/gen/f32-vsub-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=MUL -D ISA=lasx -D CONST=0 -o src/f32-vbinary/gen/f32-vmul-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=DIV -D ISA=lasx -D CONST=0 -o src/f32-vbinary/gen/f32-vdiv-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SQRDIFF -D ISA=lasx -D CONST=0 -o src/f32-vbinary/gen/f32-vsqrdiff-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=ADD -D ISA=lasx -D CONST=1 -o src/f32-vbinary/gen/f32-vaddc-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SUB -D ISA=lasx -D CONST=1 -o src/f32-vbinary/gen/f32-vsubc-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=MUL -D ISA=lasx -D CONST=1 -o src/f32-vbinary/gen/f32-vmulc-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=DIV -D ISA=lasx -D CONST=1 -o src/f32-vbinary/gen/f32-vdivc-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=SQRDIFF -D ISA=lasx -D CONST=1 -o src/f32-vbinary/gen/f32-vsqrdiffc-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=RSUB -D ISA=lasx -D CONST=1 -o src/f32-vbinary/gen/f32-vrsubc-lasx-u8.c &
+tools/xngen src/f32-vbinary/vop-loongarch.c.in -D OP=RDIV -D ISA=lasx -D CONST=1 -o src/f32-vbinary/gen/f32-vrdivc-lasx-u8.c &
+
 wait

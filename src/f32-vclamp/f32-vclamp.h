@@ -54,6 +54,18 @@ XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vclamp_ukernel__wasm_u2, 2, false, float, uni
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vclamp_ukernel__wasm_u4, 4, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
 #endif  // XNN_ARCH_WASM || XNN_ARCH_WASMSIMD || XNN_ARCH_WASMRELAXEDSIMD
 
+#if XNN_ARCH_LOONGARCH && XNN_ENABLE_LOONGARCH_SX
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_sx, xnn_f32_vclamp_ukernel__lsx_u4, 4, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_sx, xnn_f32_vclamp_ukernel__lsx_u8, 8, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_sx, xnn_f32_vclamp_ukernel__lsx_u12, 12, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
+#endif
+
+#if XNN_ARCH_LOONGARCH && XNN_ENABLE_LOONGARCH_ASX
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_asx, xnn_f32_vclamp_ukernel__lasx_u8, 8, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_asx, xnn_f32_vclamp_ukernel__lasx_u16, 16, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
+XNN_UKERNEL_WITH_PARAMS(xnn_arch_loongarch_asx, xnn_f32_vclamp_ukernel__lasx_u24, 24, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
+#endif
+
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vclamp_ukernel__scalar_u1, 1, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vclamp_ukernel__scalar_u2, 2, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)
 XNN_UKERNEL_WITH_PARAMS(0, xnn_f32_vclamp_ukernel__scalar_u4, 4, false, float, union xnn_f32_minmax_params, xnn_init_f32_clamp_scalar_params)

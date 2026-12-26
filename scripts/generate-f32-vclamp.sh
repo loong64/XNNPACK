@@ -45,4 +45,8 @@ tools/xngen src/f32-vclamp/avx.c.in -D BATCH_TILE=16 -o src/f32-vclamp/gen/f32-v
 tools/xngen src/f32-vclamp/avx512f.c.in -D BATCH_TILE=16 -o src/f32-vclamp/gen/f32-vclamp-avx512f-u16.c &
 tools/xngen src/f32-vclamp/avx512f.c.in -D BATCH_TILE=32 -o src/f32-vclamp/gen/f32-vclamp-avx512f-u32.c &
 
+################################## LoongArch ##################################
+tools/xngen src/f32-vclamp/simd.c.in -D ARCH=lsx -D BATCH_TILES="4,8,12" -o src/f32-vclamp/gen/f32-vclamp-lsx.c &
+tools/xngen src/f32-vclamp/simd.c.in -D ARCH=lasx -D BATCH_TILES="8,16,24" -o src/f32-vclamp/gen/f32-vclamp-lasx.c &
+
 wait

@@ -551,6 +551,22 @@ static void init_f32_abs_config(void) {
     f32_abs_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vabs_ukernel__wasmsimd_u8;
   #elif XNN_ARCH_WASM
     f32_abs_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vabs_ukernel__scalar_u4;
+  #elif XNN_ARCH_LOONGARCH
+    const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+    assert(hardware_config != NULL);
+    #if XNN_ENABLE_LOONGARCH_ASX
+      if (hardware_config->use_loongarch_asx) {
+        f32_abs_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vabs_ukernel__lasx_u16;
+        return;
+      }
+    #endif
+    #if XNN_ENABLE_LOONGARCH_SX
+      if (hardware_config->use_loongarch_sx) {
+        f32_abs_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vabs_ukernel__lsx_u8;
+        return;
+      }
+    #endif
+    f32_abs_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vabs_ukernel__scalar_u4;
   #elif XNN_ARCH_RISCV
     f32_abs_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vabs_ukernel__scalar_u4;
   #else
@@ -588,6 +604,23 @@ static void init_f32_clamp_config(void) {
       f32_clamp_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vclamp_ukernel__sse_u8;
       f32_clamp_config.init = (xnn_init_unary_uparams_fn) xnn_init_f32_clamp_scalar_params;
     }
+  #elif XNN_ARCH_LOONGARCH
+    const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+    assert(hardware_config != NULL);
+    #if XNN_ENABLE_LOONGARCH_ASX
+      if (hardware_config->use_loongarch_asx) {
+        f32_clamp_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vclamp_ukernel__lasx_u24;
+      } else
+    #endif
+    #if XNN_ENABLE_LOONGARCH_SX
+      if (hardware_config->use_loongarch_sx) {
+        f32_clamp_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vclamp_ukernel__lsx_u12;
+      } else
+    #endif
+    {
+      f32_clamp_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vclamp_ukernel__scalar_u4;
+    }
+    f32_clamp_config.init = (xnn_init_unary_uparams_fn) xnn_init_f32_clamp_scalar_params;
   #elif XNN_ARCH_WASMSIMD || XNN_ARCH_WASMRELAXEDSIMD
     const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
     assert(hardware_config != NULL);
@@ -897,6 +930,22 @@ static void init_f32_neg_config(void) {
     f32_neg_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vneg_ukernel__wasmsimd_u8;
   #elif XNN_ARCH_WASM
     f32_neg_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vneg_ukernel__scalar_u4;
+  #elif XNN_ARCH_LOONGARCH
+    const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+    assert(hardware_config != NULL);
+    #if XNN_ENABLE_LOONGARCH_ASX
+      if (hardware_config->use_loongarch_asx) {
+        f32_neg_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vneg_ukernel__lasx_u16;
+        return;
+      }
+    #endif
+    #if XNN_ENABLE_LOONGARCH_SX
+      if (hardware_config->use_loongarch_sx) {
+        f32_neg_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vneg_ukernel__lsx_u8;
+        return;
+      }
+    #endif
+    f32_neg_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vneg_ukernel__scalar_u4;
   #elif XNN_ARCH_RISCV
     f32_neg_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vneg_ukernel__scalar_u4;
   #else
@@ -1159,6 +1208,22 @@ static void init_f32_sqr_config(void) {
   #elif XNN_ARCH_WASMSIMD || XNN_ARCH_WASMRELAXEDSIMD
     f32_sqr_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vsqr_ukernel__wasmsimd_u8;
   #elif XNN_ARCH_WASM
+    f32_sqr_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vsqr_ukernel__scalar_u4;
+  #elif XNN_ARCH_LOONGARCH
+    const struct xnn_hardware_config* hardware_config = xnn_init_hardware_config();
+    assert(hardware_config != NULL);
+    #if XNN_ENABLE_LOONGARCH_ASX
+      if (hardware_config->use_loongarch_asx) {
+        f32_sqr_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vsqr_ukernel__lasx_u16;
+        return;
+      }
+    #endif
+    #if XNN_ENABLE_LOONGARCH_SX
+      if (hardware_config->use_loongarch_sx) {
+        f32_sqr_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vsqr_ukernel__lsx_u8;
+        return;
+      }
+    #endif
     f32_sqr_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vsqr_ukernel__scalar_u4;
   #elif XNN_ARCH_RISCV
     f32_sqr_config.ukernel = (xnn_vunary_ukernel_fn) xnn_f32_vsqr_ukernel__scalar_u4;

@@ -53,6 +53,8 @@ _ISA_LIST = frozenset({
     'fp16arith',
     'hexagon',
     'hvx',
+    'lsx',
+    'lasx',
     'neon',
     'neonbf16',
     'neondot',
